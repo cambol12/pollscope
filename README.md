@@ -32,6 +32,26 @@ are covered by tests in [`test/`](test/).
 node test/stats.test.mjs   # run the test suite, no dependencies
 ```
 
+## Desktop (Rust + GPUI)
+
+A native desktop version lives in [`desktop/`](desktop/), built with Rust
+and [GPUI Kit](https://gpui-kit.com). Same metrics, same CSV export, no
+browser involved.
+
+```sh
+cd desktop
+cargo run            # build and launch
+cargo test           # statistics core tests
+```
+
+Requires Rust 1.100+. On Linux you also need the usual GPUI system
+libraries (fontconfig, Wayland/X11, xkbcommon, Vulkan, ALSA — see the
+GPUI Kit installation docs for your distro's package names).
+
+Note: the OS/window system may coalesce or throttle mouse-move events
+before they reach the app, so desktop readings are a lower-bound estimate
+of the true polling rate, same as the web version.
+
 ## Limitations
 
 - Browsers coalesce and throttle pointer events; results are a lower bound,
