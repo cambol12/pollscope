@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PollScope — mouse polling rate &amp; jitter analyzer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>PollScope</h1>
+  <p class="sub">Mouse polling rate &amp; jitter analyzer. Move your mouse in fast
+  circles inside the pad for a few seconds. Everything runs locally in your
+  browser — no data leaves this page.</p>
+
+  <div id="pad" tabindex="0">Move mouse here</div>
+
+  <section class="grid">
+    <div><span id="tier">—</span><label>detected tier</label></div>
+    <div><span id="median">—</span><label>median rate (Hz)</label></div>
+    <div><span id="mean">—</span><label>mean rate (Hz)</label></div>
+    <div><span id="jitter">—</span><label>jitter σ (ms)</label></div>
+    <div><span id="p95">—</span><label>p95 interval (ms)</label></div>
+    <div><span id="count">0</span><label>samples</label></div>
+  </section>
+
+  <canvas id="chart" width="720" height="140"></canvas>
+
+  <p>
+    <button id="reset">Reset</button>
+    <button id="export">Export CSV</button>
+  </p>
+  <p class="note">Note: browsers coalesce pointer events. PollScope uses
+  <code>getCoalescedEvents()</code> where available; on high-refresh displays
+  results are most accurate. Rates above your display refresh are estimated
+  from event timestamps, not frame times.</p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
