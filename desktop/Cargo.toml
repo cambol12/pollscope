@@ -1,0 +1,9 @@
+[package]
+name = "pollscope-desktop"
+version = "0.2.0"
+edition = "2021"
+description = "PollScope desktop — mouse polling rate & jitter analyzer (Rust + GPUI)"
+license = "MIT"
+
+[dependencies]
+gpui-kit = "1.2.0"
